@@ -3,177 +3,260 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>সপ্তম শ্রেণি | গণিত মডেল টেস্ট</title>
+<meta name="theme-color" content="#183b2b">
+<title>বিজ্ঞান পরীক্ষা | অধ্যায় ৩</title>
 <style>
-:root{--green:#344b36;--green2:#526b50;--paper:#fff;--bg:#eef1eb;--ink:#202820;--muted:#687268;--line:#dce2d9;--soft:#f5f7f3;--red:#a33d35}
+:root{--green:#183b2b;--green2:#24563d;--olive:#667a45;--paper:#f5f6f1;--card:#fff;--ink:#1c2921;--muted:#6d786f;--line:#e4e9e1;--red:#bd4b42;--gold:#b28b3c}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif;line-height:1.75}
-header{background:var(--green);color:white;padding:28px 16px;text-align:center}
-header h1{margin:0 0 5px;font-size:clamp(23px,4vw,34px)}
-header p{margin:0;color:#e4eadf}
-.wrap{max-width:940px;margin:22px auto;padding:0 14px}
-.panel,.question-card,.answer-paper{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 3px 14px #2535220a}
-.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
-.info{background:var(--soft);border:1px solid var(--line);padding:10px;border-radius:8px;text-align:center}
-.info strong{display:block;font-size:20px;color:var(--green)}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-button{border:0;border-radius:8px;padding:11px 17px;font:inherit;font-weight:700;cursor:pointer;background:var(--green);color:white}
-button.secondary{background:#e8ede5;color:var(--green)}
-button:disabled{opacity:.45;cursor:not-allowed}
-.timerbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;background:#fffffff2;backdrop-filter:blur(8px);padding:12px 15px;border:1px solid var(--line);border-radius:10px;z-index:5;margin-bottom:16px}
-.timer{font-size:22px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;line-height:1.7}
+button,select{font:inherit}
+.topbar{background:var(--green);color:#fff;padding:17px 22px}
+.top-inner{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-size:18px;font-weight:800;letter-spacing:.2px}
+.brand small{display:block;font-size:12px;font-weight:400;color:#d1dfd4}
+.top-tag{font-size:12px;color:#d1dfd4;border:1px solid #52715e;padding:5px 10px;border-radius:30px}
+.wrap{max-width:1180px;margin:25px auto;padding:0 18px}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:18px}
+h1{font-size:25px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px}
+.exam-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.panel,.side-card{background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 22px #1b35200a}
+.question-panel{padding:25px;min-height:450px}
+.q-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+.q-count{font-size:13px;color:var(--muted);font-weight:700}
+.q-chip{background:#edf2e9;color:var(--green2);border-radius:30px;padding:5px 11px;font-size:12px}
+.context{background:#f7f8f4;border-left:3px solid var(--olive);padding:12px 15px;border-radius:7px;margin-bottom:17px;font-size:14px;color:#4d5a50}
+.question{font-size:19px;font-weight:700;line-height:1.9;margin:0 0 22px;white-space:pre-wrap}
+.options{display:grid;gap:11px}
+.option{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 15px;display:flex;align-items:flex-start;gap:12px;cursor:pointer;color:var(--ink);transition:.15s}
+.option:hover{border-color:#9cad91;background:#fbfcf8}
+.option.selected{border:1.5px solid var(--green2);background:#eef4ed}
+.opt-label{flex:0 0 27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#f0f2ed;color:#52624f;font-size:13px;font-weight:800}
+.option.selected .opt-label{background:var(--green2);color:white}
+.opt-text{flex:1;font-size:15px}
+.nav-row{display:flex;justify-content:space-between;gap:10px;margin-top:27px;padding-top:19px;border-top:1px solid var(--line)}
+.btn{border:0;border-radius:9px;padding:10px 17px;cursor:pointer;font-weight:700;font-size:14px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-light{background:#edf0ea;color:#354b3a}
+.btn-primary{background:var(--green2);color:#fff}
+.btn-danger{background:var(--red);color:#fff}
+.side{display:grid;gap:14px}
+.side-card{padding:17px}
+.timer-title,.side-title{font-size:13px;color:var(--muted);font-weight:700;margin-bottom:8px}
+.timer{font-size:32px;font-weight:800;letter-spacing:1px;color:var(--green);font-variant-numeric:tabular-nums}
 .timer.warning{color:var(--red)}
-.section-title{margin:22px 0 12px;color:var(--green);border-bottom:2px solid var(--line);padding-bottom:8px}
-.qno{font-weight:800;color:var(--green)}
-.question-card h3{font-size:17px;margin:0 0 8px}
-.subq{margin:8px 0 0 22px}
-.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-.option{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
-.option:has(input:checked){background:#edf3e9;border-color:var(--green2)}
-.option input{margin-top:7px;accent-color:var(--green)}
-input[type=text]{border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit;width:100%}
+.progress-line{height:7px;background:#edf0e9;border-radius:10px;overflow:hidden;margin:10px 0 5px}
+.progress-fill{height:100%;width:0;background:var(--olive);transition:width .2s}
+.progress-text{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.number-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px}
+.qnum{border:1px solid var(--line);background:#fff;color:#58645a;border-radius:7px;height:34px;cursor:pointer;font-size:12px}
+.qnum.current{background:var(--green);border-color:var(--green);color:#fff}
+.qnum.answered{background:#e7eee4;border-color:#c9d7c3;color:var(--green);font-weight:800}
+.qnum.current.answered{background:var(--green);color:#fff}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:11px;color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:#e7eee4}
+.dot.cur{background:var(--green)}
+.setup{max-width:550px;margin:35px auto;background:white;border:1px solid var(--line);border-radius:16px;padding:27px;box-shadow:0 8px 28px #193b2410}
+.setup h2{margin:0 0 5px;font-size:22px}
+.setup p{color:var(--muted);font-size:14px;margin:0 0 20px}
+.setup label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.setup select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff;margin-bottom:17px}
+.full{width:100%}
 .hidden{display:none!important}
-.notice{padding:12px;background:#f4f6f0;border-left:4px solid var(--green2);border-radius:5px}
-.answer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.answer-cell{border:1px solid var(--line);padding:8px;border-radius:7px;text-align:center}
-.answer-cell select{width:100%;padding:6px;border:1px solid var(--line);border-radius:5px;font:inherit}
-footer{text-align:center;color:var(--muted);padding:25px}
-@media(max-width:600px){.info-grid{grid-template-columns:1fr}.options{grid-template-columns:1fr}.panel,.question-card{padding:15px}.answer-grid{grid-template-columns:repeat(2,1fr)}}
-@media print{
- body{background:white}.no-print,header .subtitle{display:none!important}.wrap{max-width:none;margin:0;padding:0}
- .panel,.question-card,.answer-paper{box-shadow:none;border:0;border-radius:0;break-inside:avoid;padding:8px 0}
- .timerbar{display:none}.answer-paper{display:block!important}
-}
+.result{max-width:760px;margin:35px auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
+.score-circle{width:135px;height:135px;border:8px solid #e6eee2;border-radius:50%;display:grid;place-items:center;margin:15px auto;color:var(--green);font-size:30px;font-weight:900}
+.score-circle small{display:block;font-size:11px;text-align:center;color:var(--muted);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.stat{background:#f6f8f3;border-radius:10px;padding:13px;text-align:center}
+.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}
+.review-item{padding:15px 0;border-top:1px solid var(--line)}
+.review-item h3{font-size:15px;margin:0 0 9px}
+.review-item p{margin:4px 0;font-size:13px}
+.correct-text{color:#287342}.wrong-text{color:#b3443d}
+.footer{text-align:center;color:#89928a;font-size:11px;padding:25px}
+@media(max-width:850px){.exam-grid{grid-template-columns:1fr}.side{grid-template-columns:1fr}.number-card{order:2}.question-panel{padding:19px}.intro{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.wrap{padding:0 11px;margin:17px auto}.topbar{padding:13px 15px}.question{font-size:17px}.stats{gap:6px}.stat{padding:10px 5px}.nav-row .btn{padding:9px 12px}.number-grid{grid-template-columns:repeat(7,1fr)}}
 </style>
 </head>
 <body>
-<header>
- <h1>সপ্তম শ্রেণি | গণিত মডেল টেস্ট</h1>
- <p>বিষয়: পরিমাপ | পূর্ণমান: ৭০ | সময়: ৩০ মিনিট</p>
+<header class="topbar">
+  <div class="top-inner">
+    <div class="brand">ACADEMY EXAM <small>অষ্টম শ্রেণি · বিজ্ঞান · তৃতীয় অধ্যায়</small></div>
+    <div class="top-tag">অনলাইন MCQ পরীক্ষা</div>
+  </div>
 </header>
+
 <main class="wrap">
- <section class="panel">
-  <h2 style="margin-top:0">পরীক্ষার্থীর তথ্য</h2>
-  <label>শিক্ষার্থীর নাম <input id="studentName" type="text" placeholder="তোমার নাম লিখো"></label>
-  <div class="info-grid">
-   <div class="info">গাণিতিক প্রশ্ন<strong>৫০ নম্বর</strong><span>২০ মিনিট</span></div>
-   <div class="info">বহুনির্বাচনি<strong>২০ নম্বর</strong><span>১০ মিনিট</span></div>
-   <div class="info">সর্বমোট<strong>৭০ নম্বর</strong><span>৩০ মিনিট</span></div>
-  </div>
-  <p class="notice">পরীক্ষা শুরু করলে প্রথমে গাণিতিক প্রশ্নের জন্য ২০ মিনিট পাবে। সময় শেষ হলে MCQ অংশ চালু হবে এবং সেখানে ১০ মিনিট সময় থাকবে। MCQ উত্তর আলাদা উত্তরপত্রে নির্বাচন করতে হবে।</p>
-  <div class="controls no-print">
-   <button id="startBtn">পরীক্ষা শুরু</button>
-   <button class="secondary" id="showAnswerBtn">আলাদা উত্তরপত্র দেখাও</button>
-   <button class="secondary" onclick="window.print()">প্রশ্নপত্র প্রিন্ট</button>
-  </div>
- </section>
+  <section id="setup" class="setup">
+    <h2>পরীক্ষা শুরু করুন</h2>
+    <p>ব্যাপন, অভিস্রবণ ও প্রস্বেদন অধ্যায়ের ১১৩টি বহুনির্বাচনি প্রশ্ন।</p>
+    <label for="duration">পরীক্ষার সময় নির্বাচন করুন</label>
+    <select id="duration">
+      <option value="30">৩০ মিনিট</option>
+      <option value="45" selected>৪৫ মিনিট</option>
+      <option value="60">৬০ মিনিট</option>
+      <option value="90">৯০ মিনিট</option>
+    </select>
+    <button class="btn btn-primary full" onclick="startExam()">পরীক্ষা শুরু</button>
+  </section>
 
- <div id="timerBar" class="timerbar hidden">
-  <div><strong id="phaseLabel">গাণিতিক প্রশ্ন</strong><div id="phaseHint">সময় চলছে</div></div>
-  <div class="timer" id="timer">২০:০০</div>
- </div>
+  <section id="exam" class="hidden">
+    <div class="intro">
+      <div><h1>বিজ্ঞান: অধ্যায় ৩</h1><div class="sub">প্রতিটি প্রশ্নের জন্য একটি করে সঠিক উত্তর নির্বাচন করুন।</div></div>
+      <div class="sub">মোট প্রশ্ন: <b>১১৩</b> · পূর্ণমান: <b>১১৩</b></div>
+    </div>
+    <div class="exam-grid">
+      <section class="panel question-panel">
+        <div class="q-head"><span class="q-count" id="qCount">প্রশ্ন ১ / ১১৩</span><span class="q-chip">১ নম্বর</span></div>
+        <div id="context" class="context hidden"></div>
+        <h2 id="questionText" class="question"></h2>
+        <div id="options" class="options"></div>
+        <div class="nav-row">
+          <button class="btn btn-light" id="prevBtn" onclick="move(-1)">← পূর্ববর্তী</button>
+          <button class="btn btn-primary" id="nextBtn" onclick="move(1)">পরবর্তী →</button>
+        </div>
+      </section>
+      <aside class="side">
+        <div class="side-card">
+          <div class="timer-title">অবশিষ্ট সময়</div>
+          <div id="timer" class="timer">৪৫:০০</div>
+          <div class="progress-line"><div id="progressFill" class="progress-fill"></div></div>
+          <div class="progress-text"><span>উত্তর দেওয়া হয়েছে</span><b id="answeredCount">০ / ১১৩</b></div>
+        </div>
+        <div class="side-card number-card">
+          <div class="side-title">প্রশ্ন তালিকা</div>
+          <div id="numberGrid" class="number-grid"></div>
+          <div class="legend"><span><i class="dot cur"></i>বর্তমান</span><span><i class="dot"></i>উত্তর দেওয়া</span></div>
+        </div>
+        <button class="btn btn-danger full" onclick="confirmSubmit()">পরীক্ষা জমা দিন</button>
+      </aside>
+    </div>
+  </section>
 
- <section id="writtenSection">
-  <h2 class="section-title">ক-বিভাগ: গাণিতিক প্রশ্ন (৫ × ১০ = ৫০)</h2>
-  <div class="question-card">
-   <h3><span class="qno">১।</span> একটি আয়তাকার বাগানের দৈর্ঘ্য ৬৫ মিটার এবং প্রস্থ ৪৫ মিটার। বাগানটির বাইরে চারদিকে ৩.৫ মিটার প্রশস্ত রাস্তা আছে।</h3>
-   <ol class="subq" type="ক"><li>বাগানটির ক্ষেত্রফল নির্ণয় করো।</li><li>রাস্তা-সহ পুরো অংশের দৈর্ঘ্য ও প্রস্থ নির্ণয় করো।</li><li>রাস্তাটির ক্ষেত্রফল নির্ণয় করো।</li></ol>
-  </div>
-  <div class="question-card">
-   <h3><span class="qno">২।</span> একটি পানির ট্যাংকের দৈর্ঘ্য ৪ মিটার, প্রস্থ ২.৫ মিটার এবং উচ্চতা ১.৮ মিটার।</h3>
-   <ol class="subq" type="ক"><li>ট্যাংকটির আয়তন নির্ণয় করো।</li><li>ট্যাংকটিতে সর্বোচ্চ কত লিটার পানি ধরবে?</li><li>ট্যাংকটি ৭৫% পানি দিয়ে পূর্ণ থাকলে পানির পরিমাণ কত লিটার এবং পানির ভর কত কিলোগ্রাম? (১ লিটার পানির ভর ১ কেজি)</li></ol>
-  </div>
-  <div class="question-card">
-   <h3><span class="qno">৩।</span> একটি সোনার দণ্ডের দৈর্ঘ্য ৮ সে.মি., প্রস্থ ৫ সে.মি. এবং উচ্চতা ২.৫ সে.মি.। পানির তুলনায় সোনার আপেক্ষিক ঘনত্ব ১৯.৩।</h3>
-   <ol class="subq" type="ক"><li>দণ্ডটির আয়তন নির্ণয় করো।</li><li>দণ্ডটির ভর গ্রামে নির্ণয় করো।</li><li>দণ্ডটির ভর কিলোগ্রামে প্রকাশ করো।</li></ol>
-  </div>
-  <div class="question-card">
-   <h3><span class="qno">৪।</span> একটি আয়তাকার মাঠের দৈর্ঘ্য প্রস্থের ১.৫ গুণ। মাঠটিতে ঘাস লাগাতে প্রতি বর্গমিটারে ২.৫০ টাকা খরচ হয়। ঘাস লাগাতে মোট ১৩,৫০০ টাকা খরচ হয়েছে।</h3>
-   <ol class="subq" type="ক"><li>মাঠটির ক্ষেত্রফল নির্ণয় করো।</li><li>মাঠটির দৈর্ঘ্য ও প্রস্থ নির্ণয় করো।</li><li>প্রতি মিটারে ৩.৫০ টাকা খরচে মাঠটির চারদিকে বেড়া দিতে মোট কত টাকা লাগবে?</li></ol>
-  </div>
-  <div class="question-card">
-   <h3><span class="qno">৫।</span> একটি পুকুরের দৈর্ঘ্য ৩৫ মিটার, প্রস্থ ২৪ মিটার এবং গড় গভীরতা ২.৫ মিটার। একটি পাম্প প্রতি সেকেন্ডে ০.১৪ ঘনমিটার পানি নিষ্কাশন করতে পারে।</h3>
-   <ol class="subq" type="ক"><li>পুকুরটির পানির আয়তন নির্ণয় করো।</li><li>পুকুরটিতে কত লিটার পানি আছে?</li><li>পাম্প দিয়ে সম্পূর্ণ পানি নিষ্কাশন করতে কত ঘণ্টা কত মিনিট সময় লাগবে?</li></ol>
-  </div>
-  <div class="controls no-print"><button id="toMcqBtn" disabled>MCQ অংশে যাও</button></div>
- </section>
-
- <section id="mcqSection" class="hidden">
-  <h2 class="section-title">খ-বিভাগ: বহুনির্বাচনি প্রশ্ন (২০ × ১ = ২০)</h2>
-  <div id="mcqList"></div>
-  <div class="controls no-print"><button id="finishBtn">পরীক্ষা শেষ করো</button><button class="secondary" id="answerSheetBtn">উত্তরপত্রে যাও</button></div>
- </section>
-
- <section id="answerSheet" class="answer-paper hidden">
-  <h2 class="section-title">আলাদা MCQ উত্তরপত্র</h2>
-  <p>শিক্ষার্থীর নাম: <strong id="answerName">________________________</strong></p>
-  <p>প্রতিটি প্রশ্নের সঠিক উত্তর নির্বাচন করো। এই উত্তরপত্রটি প্রিন্ট করেও ব্যবহার করা যাবে।</p>
-  <div class="answer-grid" id="answerGrid"></div>
-  <div class="controls no-print" style="margin-top:16px">
-   <button id="checkBtn">উত্তর জমা ও ফলাফল</button>
-   <button class="secondary" onclick="window.print()">উত্তরপত্র প্রিন্ট</button>
-  </div>
-  <div id="result" class="notice hidden" style="margin-top:16px"></div>
- </section>
+  <section id="result" class="result hidden">
+    <h2 style="text-align:center;margin:0">পরীক্ষার ফলাফল</h2>
+    <div class="score-circle"><div><span id="score">০</span><small>প্রাপ্ত নম্বর</small></div></div>
+    <div id="resultMessage" style="text-align:center;color:var(--muted)"></div>
+    <div class="stats">
+      <div class="stat"><b id="correctCount" class="correct-text">০</b><span>সঠিক উত্তর</span></div>
+      <div class="stat"><b id="wrongCount" class="wrong-text">০</b><span>ভুল উত্তর</span></div>
+      <div class="stat"><b id="blankCount">০</b><span>উত্তর দেওয়া হয়নি</span></div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px">
+      <button class="btn btn-primary" onclick="toggleReview()">উত্তর পর্যালোচনা</button>
+      <button class="btn btn-light" onclick="location.reload()">আবার পরীক্ষা দিন</button>
+    </div>
+    <div id="review" class="hidden"></div>
+  </section>
 </main>
-<footer>একক রূপান্তর ও পরিমাপ | সপ্তম শ্রেণি</footer>
+<footer class="footer">Academy Exam · বিজ্ঞান MCQ অনুশীলন</footer>
+
 <script>
-const questions=[
-["১ ঘনমিটার সমান কত লিটার?",["১০০","১০০০","১০,০০০","১,০০,০০০"],1],
-["১ লিটার সমান কত ঘনসেন্টিমিটার?",["১০০","৫০০","১০০০","১০,০০০"],2],
-["১ কিলোমিটার সমান কত মিটার?",["১০০","৫০০","১০০০","১০,০০০"],2],
-["১২ মিটার বাহুবিশিষ্ট বর্গক্ষেত্রের ক্ষেত্রফল কত?",["২৪","৪৮","১২৪","১৪৪"],3],
-["দৈর্ঘ্য ২০ মিটার ও প্রস্থ ১০ মিটার হলে আয়তক্ষেত্রের পরিসীমা কত?",["৩০ মিটার","৪০ মিটার","৬০ মিটার","২০০ মিটার"],2],
-["ত্রিভুজের ক্ষেত্রফলের সূত্র কোনটি?",["ভূমি × উচ্চতা","২ × ভূমি × উচ্চতা","১/২ × ভূমি × উচ্চতা","ভূমি + উচ্চতা"],2],
-["একটি ত্রিভুজের ক্ষেত্রফল ১৫০ বর্গমিটার এবং ভূমি ১৫ মিটার হলে উচ্চতা কত?",["১০ মিটার","১৫ মিটার","২০ মিটার","২৫ মিটার"],2],
-["৩২ মিটার ৫০ সেন্টিমিটার সমান কত মিটার?",["৩২.০৫","৩২.৫","৩২.৫০","৩৫.২"],1],
-["আয়তাকার ঘনবস্তুর আয়তনের সূত্র কোনটি?",["দৈর্ঘ্য + প্রস্থ + উচ্চতা","২ × (দৈর্ঘ্য + প্রস্থ)","দৈর্ঘ্য × প্রস্থ × উচ্চতা","দৈর্ঘ্য × প্রস্থ"],2],
-["২৫০০ লিটার সমান কত ঘনমিটার?",["০.২৫","২.৫","২৫","২৫০"],1],
-["২৫ মিটার × ২০ মিটার বাগানের বাইরে চারদিকে ২ মিটার রাস্তা থাকলে বাইরের দৈর্ঘ্য কত?",["২৫ মিটার","২৭ মিটার","২৯ মিটার","৩১ মিটার"],2],
-["১ ঘণ্টা সমান কত সেকেন্ড?",["৬০","৬০০","১৮০০","৩৬০০"],3],
-["১০ সে.মি. × ৫ সে.মি. × ৪ সে.মি. মাপের বাক্সের আয়তন কত?",["২০ ঘনসে.মি.","১০০ ঘনসে.মি.","২০০ ঘনসে.মি.","৪০০ ঘনসে.মি."],2],
-["১ কিলোগ্রাম সমান কত গ্রাম?",["১০","১০০","১০০০","১০,০০০"],2],
-["১২,০০০ লিটার সমান কত ঘনমিটার?",["১.২","১২","১২০","১২০০"],1],
-["৩০ মিটার × ২০ মিটার মাঠের বাইরে চারদিকে ২ মিটার রাস্তা থাকলে রাস্তা-সহ মোট ক্ষেত্রফল কত?",["৬০০","৬৮০","৭৪৪","৮১৬"],3],
-["০.২৫ ঘনমিটার সমান কত লিটার?",["২৫","২৫০","৫০০","২৫০০"],1],
-["একটি পাম্প প্রতি সেকেন্ডে ০.৫ ঘনমিটার পানি সরায়। ১০ ঘনমিটার পানি সরাতে কত সেকেন্ড লাগবে?",["৫","১০","২০","৫০"],2],
-["৭.৫ সেন্টিমিটার সমান কত মিলিমিটার?",["৭.৫","৭৫","৭৫০","০.৭৫"],1],
-["১২ মিটার × ৮ মিটার মেঝেতে ৪ বর্গমিটার আয়তনের কতটি মাদুর লাগবে?",["১২","২০","২৪","৩০"],2]
-];
-const mcqList=document.getElementById('mcqList'), answerGrid=document.getElementById('answerGrid');
-questions.forEach((q,i)=>{
- const card=document.createElement('article');card.className='question-card';
- card.innerHTML=`<h3><span class="qno">${i+1}।</span> ${q[0]}</h3><div class="options">${q[1].map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"> <span>${'কখগঘ'[j]}. ${o}</span></label>`).join('')}</div>`;
- mcqList.appendChild(card);
- const cell=document.createElement('div');cell.className='answer-cell';
- cell.innerHTML=`<strong>${i+1} নং</strong><select id="ans${i}"><option value="">উত্তর</option>${['ক','খ','গ','ঘ'].map((v,j)=>`<option value="${j}">${v}</option>`).join('')}</select>`;
- answerGrid.appendChild(cell);
-});
-let phase='idle',remaining=1200,interval=null,started=false;
-const timer=document.getElementById('timer'),bar=document.getElementById('timerBar');
-function displayTime(){let m=Math.floor(remaining/60),s=remaining%60;timer.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');timer.classList.toggle('warning',remaining<=60)}
-function startPhase(p){
- phase=p;remaining=p==='written'?1200:600;document.getElementById('toMcqBtn').disabled=(p!=='written');
- document.getElementById('phaseLabel').textContent=p==='written'?'গাণিতিক প্রশ্ন':'MCQ পরীক্ষা';
- document.getElementById('phaseHint').textContent=p==='written'?'২০ মিনিট':'১০ মিনিট';
- displayTime();bar.classList.remove('hidden');
- document.getElementById('writtenSection').classList.toggle('hidden',p!=='written');
- document.getElementById('mcqSection').classList.toggle('hidden',p!=='mcq');
- if(interval)clearInterval(interval);
- interval=setInterval(()=>{remaining--;displayTime();if(remaining<=0){clearInterval(interval);if(phase==='written'){alert('গাণিতিক প্রশ্নের সময় শেষ। এখন MCQ-এর ১০ মিনিট শুরু হচ্ছে।');startPhase('mcq')}else{alert('MCQ সময় শেষ। পরীক্ষা জমা দেওয়ার জন্য উত্তরপত্রে যাও।');finishExam()}}},1000);
+const questions = [{"number": 1, "context": "", "question": "উদ্ভিদের দেহাভ্যন্তর থেকে পাতার মাধ্যমে পানি নির্গমন প্রক্রিয়াকে কী বলে?", "options": [{"label": "ক", "text": "ব্যাপন"}, {"label": "খ", "text": "অভিস্রবণ"}, {"label": "গ", "text": "প্রস্বেদন"}, {"label": "ঘ", "text": "ইমবাইবিশন"}], "answer": 2}, {"number": 2, "context": "", "question": "অভিস্রবণ প্রক্রিয়ায়— i. অর্ধভেদ্য পর্দার প্রয়োজন হয় ii. দ্রাব কম ঘনত্ব থেকে বেশি ঘনত্বে ধাবিত হয় iii. দ্রাবক কম ঘনত্ব থেকে বেশি ঘনত্বে ধাবিত হয় নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i ও ii"}, {"label": "খ", "text": "i ও iii"}, {"label": "গ", "text": "ii ও iii"}, {"label": "ঘ", "text": "i, ii ও iii"}], "answer": 1}, {"number": 3, "context": "", "question": "উদ্দীপকের বিশেষ প্রক্রিয়াটি কী?", "options": [{"label": "ক", "text": "ব্যাপন"}, {"label": "খ", "text": "অভিস্রবণ"}, {"label": "গ", "text": "প্রস্বেদন"}, {"label": "ঘ", "text": "শ্বসন"}], "answer": 0}, {"number": 4, "context": "", "question": "উল্লিখিত প্রক্রিয়ায়— i. জীবকোষে অক্সিজেন প্রবেশ করে ii. উদ্ভিদ দেহ থেকে পানি বের করে দেয় iii. উদ্ভিদ সালোকসংশ্লেষণের জন্য কার্বন ডাইঅক্সাইড গ্রহণ করে নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i ও ii"}, {"label": "খ", "text": "i ও iii"}, {"label": "গ", "text": "ii ও iii"}, {"label": "ঘ", "text": "i, ii ও iii"}], "answer": 3}, {"number": 5, "context": "", "question": "নিম্নলিখিত উদ্ভিদরা কোন অংশ দিয়ে পানি শোষণ করে?", "options": [{"label": "ক", "text": "মূল"}, {"label": "খ", "text": "কাণ্ড"}, {"label": "গ", "text": "পাতা"}, {"label": "ঘ", "text": "সারাদেহ"}], "answer": 3}, {"number": 6, "context": "", "question": "কোন প্রক্রিয়াটিকে প্রয়োজনীয় উপদ্রব বলা হয়?", "options": [{"label": "ক", "text": "পরিবহন"}, {"label": "খ", "text": "অভিস্রবণ"}, {"label": "গ", "text": "ব্যাপন"}, {"label": "ঘ", "text": "প্রস্বেদন"}], "answer": 3}, {"number": 7, "context": "", "question": "তাপমাত্রা বাড়লে সাধারণত ব্যাপন হার—", "options": [{"label": "ক", "text": "বাড়ে"}, {"label": "খ", "text": "কমে"}, {"label": "গ", "text": "পরিবর্তিত হতে পারে"}, {"label": "ঘ", "text": "অপরিবর্তিত থাকে"}], "answer": 0}, {"number": 8, "context": "", "question": "নিচের কোনটি উদ্ভিদের অত্যাবশ্যক কাজ?", "options": [{"label": "ক", "text": "শ্বসন"}, {"label": "খ", "text": "ব্যাপন"}, {"label": "গ", "text": "ইমবাইবিশন"}, {"label": "ঘ", "text": "সালোকসংশ্লেষণ"}], "answer": 0}, {"number": 9, "context": "", "question": "উদ্ভিদের মূলরোম দ্বারা শোষিত পানি পাতায় পরিবাহিত হয় কোন টিস্যুর মাধ্যমে?", "options": [{"label": "ক", "text": "জাইলেম"}, {"label": "খ", "text": "ফ্লোয়েম"}, {"label": "গ", "text": "কিউটিকল"}, {"label": "ঘ", "text": "ভাজক টিস্যু"}], "answer": 0}, {"number": 10, "context": "", "question": "মূলরোমের প্রাচীর—", "options": [{"label": "ক", "text": "ভেদ্য"}, {"label": "খ", "text": "অভেদ্য"}, {"label": "গ", "text": "অর্ধ ভেদ্য"}, {"label": "ঘ", "text": "ক্রোমোফিল যুক্ত"}], "answer": 0}, {"number": 11, "context": "", "question": "উদ্ভিদদেহে লবণগুলো কী হিসেবে দেহে শোষিত হয়?", "options": [{"label": "ক", "text": "অণু"}, {"label": "খ", "text": "পরমাণু"}, {"label": "গ", "text": "প্রোটিন"}, {"label": "ঘ", "text": "আয়ন"}], "answer": 3}, {"number": 12, "context": "", "question": "কিসের মাধ্যমে পাতায় উৎপন্ন খাদ্য উদ্ভিদের বিভিন্ন অংশে পৌঁছায়?", "options": [{"label": "ক", "text": "জাইলেম টিস্যু"}, {"label": "খ", "text": "ভাজক টিস্যু"}, {"label": "গ", "text": "ফ্লোয়েম টিস্যু"}, {"label": "ঘ", "text": "সরল টিস্যু"}], "answer": 2}, {"number": 13, "context": "", "question": "উদ্ভিদ কোন প্রক্রিয়ায় মূলরোমের সাহায্যে মাটি হইতে পানি শোষণ করে?", "options": [{"label": "ক", "text": "ব্যাপন"}, {"label": "খ", "text": "ইমবাইবিশন"}, {"label": "গ", "text": "প্রস্বেদন"}, {"label": "ঘ", "text": "অভিস্রবণ"}], "answer": 3}, {"number": 14, "context": "", "question": "কোনটি ভেদ্য পর্দা?", "options": [{"label": "ক", "text": "পলিথিন"}, {"label": "খ", "text": "কোষপর্দা"}, {"label": "গ", "text": "কোষ প্রাচীর"}, {"label": "ঘ", "text": "মাছের পটকার পর্দা"}], "answer": 2}, {"number": 15, "context": "", "question": "শুকনো কিসমিস পানিতে রাখলে ফুলে উঠে কোন প্রক্রিয়ায়?", "options": [{"label": "ক", "text": "ব্যাপন"}, {"label": "খ", "text": "প্রস্বেদন"}, {"label": "গ", "text": "অভিস্রবণ"}, {"label": "ঘ", "text": "ইমবাইবিশন"}], "answer": 2}, {"number": 16, "context": "", "question": "কোনটি পর্দা দিয়ে শুধু দ্রাবক চলাচল করতে পারে?", "options": [{"label": "ক", "text": "পলিথিন"}, {"label": "খ", "text": "কোষপর্দা"}, {"label": "গ", "text": "কোষ প্রাচীর"}, {"label": "ঘ", "text": "মাছের পটকার পর্দা"}], "answer": 1}, {"number": 17, "context": "", "question": "ডিমের খোসার ভেতরের পর্দার মধ্য দিয়ে কোনটি চলাচল করতে পারে?", "options": [{"label": "ক", "text": "দ্রাব"}, {"label": "খ", "text": "দ্রাবক"}, {"label": "গ", "text": "লবণ"}, {"label": "ঘ", "text": "দ্রবণ"}], "answer": 1}, {"number": 18, "context": "", "question": "চিনির গাঢ় দ্রবণে কিসমিস ডুবিয়ে রাখলে কী হবে?", "options": [{"label": "ক", "text": "অন্তঃঅভিস্রবণ"}, {"label": "খ", "text": "বহিঃঅভিস্রবণ"}, {"label": "গ", "text": "ইমবাইবিশন"}, {"label": "ঘ", "text": "ব্যাপন"}], "answer": 1}, {"number": 19, "context": "", "question": "প্রস্বেদনের অপর নাম কী?", "options": [{"label": "ক", "text": "নিরুদন"}, {"label": "খ", "text": "বিগলন"}, {"label": "গ", "text": "প্রত্যাগমন"}, {"label": "ঘ", "text": "বাষ্পমোচন"}], "answer": 3}, {"number": 20, "context": "", "question": "জীবের সবরকম শরীরবৃত্তীয় কাজ কোন প্রক্রিয়ায় ঘটে?", "options": [{"label": "ক", "text": "ব্যাপন"}, {"label": "খ", "text": "অভিস্রবণ"}, {"label": "গ", "text": "ইমবাইবিশন"}, {"label": "ঘ", "text": "প্রস্বেদন"}], "answer": 3}, {"number": 21, "context": "", "question": "কোনটি পাতার তৈরি খাদ্য পরিবহন করে?", "options": [{"label": "ক", "text": "ফ্লোয়েম"}, {"label": "খ", "text": "কিউটিকল"}, {"label": "গ", "text": "ভাজক টিস্যু"}, {"label": "ঘ", "text": "জাইলেম টিস্যু"}], "answer": 0}, {"number": 22, "context": "", "question": "লেন্টিসেলের অবস্থান কোথায়?", "options": [{"label": "ক", "text": "মূল"}, {"label": "খ", "text": "কাণ্ড"}, {"label": "গ", "text": "পাতা"}, {"label": "ঘ", "text": "ফুল"}], "answer": 0}, {"number": 23, "context": "", "question": "দ্রব ও দ্রাবকের মিশ্রণের ফলে কী উৎপন্ন হয়?", "options": [{"label": "ক", "text": "দ্রবণ"}, {"label": "খ", "text": "দ্রাবক"}, {"label": "গ", "text": "লবণ"}, {"label": "ঘ", "text": "এসিড"}], "answer": 0}, {"number": 24, "context": "", "question": "কাঁঠাল গাছে কোনটির মাধ্যমে মূল দ্বারা শোষিত পানি পাতায় যায়?", "options": [{"label": "ক", "text": "ভাজক টিস্যু"}, {"label": "খ", "text": "ফ্লোয়েম টিস্যু"}, {"label": "গ", "text": "জাইলেম টিস্যু"}, {"label": "ঘ", "text": "সরল টিস্যু"}], "answer": 2}, {"number": 25, "context": "", "question": "Necessary evil বলা হয় -", "options": [{"label": "ক", "text": "শ্বসনকে"}, {"label": "খ", "text": "অভিস্রবণকে"}, {"label": "গ", "text": "প্রস্বেদনকে"}, {"label": "ঘ", "text": "সালোকসংশ্লেষণকে"}], "answer": 2}, {"number": 26, "context": "", "question": "নিচের কোনটি কলয়েড ধর্মী?", "options": [{"label": "ক", "text": "ক্লোরোফিল"}, {"label": "খ", "text": "জিবরেলিন"}, {"label": "গ", "text": "জিলেটিন"}, {"label": "ঘ", "text": "কিউটিনযুক্ত কোষ প্রাচীর"}], "answer": 2}, {"number": 27, "context": "", "question": "কোনটি অভেদ্য পর্দা?", "options": [{"label": "ক", "text": "কোষ পর্দা"}, {"label": "খ", "text": "পলিথিন"}, {"label": "গ", "text": "কোষপ্রাচীর"}, {"label": "ঘ", "text": "মাছের পটকার পর্দা"}], "answer": 1}, {"number": 28, "context": "", "question": "অভিস্রবণকে ব্যাপনও বলা যায়, কারণ— i. উভয় প্রক্রিয়া একই কিস্তি দ্বারা ঘটে ii. ঘনত্ব সমান না হওয়া পর্যন্ত চলে iii. মাধ্যমের প্রকৃতির ওপর নির্ভর করে না নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i ও ii"}, {"label": "খ", "text": "i ও iii"}, {"label": "গ", "text": "ii ও iii"}, {"label": "ঘ", "text": "i, ii ও iii"}], "answer": 2}, {"number": 29, "context": "", "question": "প্রস্বেদনের প্রকারভেদের মধ্যে রয়েছে— i. পত্ররন্ধ্রীয় প্রস্বেদন ii. লেন্টিকুলার প্রস্বেদন iii. মূলরোমীয় প্রস্বেদন নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i ও ii"}, {"label": "খ", "text": "i ও iii"}, {"label": "গ", "text": "ii ও iii"}, {"label": "ঘ", "text": "i, ii ও iii"}], "answer": 0}, {"number": 30, "context": "", "question": "উদ্ভিদের পরিবহন টিস্যুগুলো— i. জাইলেম ঊর্ধ্বমুখী পরিবহন ঘটায় ii. ফ্লোয়েম নিম্নমুখী পরিবহন ঘটায় iii. ফ্লোয়েম শুধু খনিজ লবণ পরিবহন করে নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i ও ii"}, {"label": "খ", "text": "i ও iii"}, {"label": "গ", "text": "ii ও iii"}, {"label": "ঘ", "text": "i, ii ও iii"}], "answer": 0}, {"number": 31, "context": "", "question": "অভিস্রবণ প্রক্রিয়ায়— i. দুটি একই ঘনত্বের দ্রবণ থাকে ii. একটি অর্ধভেদ্য পর্দা থাকে iii. দ্রাবক ব্যাপিত হয় নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i ও ii"}, {"label": "খ", "text": "i ও iii"}, {"label": "গ", "text": "ii ও iii"}, {"label": "ঘ", "text": "i, ii ও iii"}], "answer": 2}, {"number": 32, "context": "", "question": "কলয়েডধর্মী পানিগ্রাহী পদার্থ— i. জিলেটিন ii. সেলুলোজ iii. লিপিড নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i ও ii"}, {"label": "খ", "text": "i ও iii"}, {"label": "গ", "text": "ii ও iii"}, {"label": "ঘ", "text": "i, ii ও iii"}], "answer": 0}, {"number": 33, "context": "", "question": "উদ্ভিদ সালোকসংশ্লেষণ প্রক্রিয়ায়— i. গ্লুকোজ জারিত করে ii. কার্বন ডাইঅক্সাইড গ্রহণ করে iii. অক্সিজেন ত্যাগ করে নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i ও ii"}, {"label": "খ", "text": "i ও iii"}, {"label": "গ", "text": "ii ও iii"}, {"label": "ঘ", "text": "i, ii ও iii"}], "answer": 3}, {"number": 34, "context": "", "question": "অভিস্রবণ ঘটে— i. দুইটি সমান ঘনত্বের দ্রবণে ii. দুইটি ভিন্ন ঘনত্বের দ্রবণে iii. উদ্ভিদের রস আহরণে নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i ও ii"}, {"label": "খ", "text": "i ও iii"}, {"label": "গ", "text": "ii ও iii"}, {"label": "ঘ", "text": "i, ii ও iii"}], "answer": 2}, {"number": 35, "context": "", "question": "উদ্দীপকের ছবিটি উদ্ভিদের কোথায় অবস্থিত?", "options": [{"label": "ক", "text": "পাতায়"}, {"label": "খ", "text": "কাজের ত্বকে"}, {"label": "গ", "text": "মূলে"}, {"label": "ঘ", "text": "শস্যে"}], "answer": 1}, {"number": 36, "context": "", "question": "বাষ্প মোচনের ক্ষেত্রে— i. প্রধানত পত্ররন্ধ্রের মাধ্যমে হয় ii. কিউটিকলের মাধ্যমে হয় iii. মূল রোমের মাধ্যমে হয় নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i ও ii"}, {"label": "খ", "text": "i ও iii"}, {"label": "গ", "text": "ii ও iii"}, {"label": "ঘ", "text": "i, ii ও iii"}], "answer": 0}, {"number": 37, "context": "", "question": "জাইলেমের মাধ্যমে উদ্ভিদদেহে রস পরিবহন— i. ঊর্ধ্বমুখী প্রক্রিয়া ii. নিম্নমুখী প্রক্রিয়া iii. পার্শ্ব প্রক্রিয়া নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i ও ii"}, {"label": "খ", "text": "i ও iii"}, {"label": "গ", "text": "ii ও iii"}, {"label": "ঘ", "text": "i, ii ও iii"}], "answer": 2}, {"number": 38, "context": "", "question": "উল্লিখিত প্রক্রিয়াটি সম্ভব—", "options": [{"label": "ক", "text": "পেপারোমিয়া উদ্ভিদ"}, {"label": "খ", "text": "স্বর্ণলতা"}, {"label": "গ", "text": "সূর্যমুখী"}, {"label": "ঘ", "text": "মরিচ"}], "answer": 0}, {"number": 39, "context": "", "question": "কোন প্রক্রিয়ার জন্য ছোলাগুলোর এমন অবস্থা হয়েছে?", "options": [{"label": "ক", "text": "প্রস্বেদন"}, {"label": "খ", "text": "শ্বসন"}, {"label": "গ", "text": "ইমবাইবিশন"}, {"label": "ঘ", "text": "অভিস্রবণ"}], "answer": 3}, {"number": 40, "context": "", "question": "উক্ত প্রক্রিয়ায়— i. পানি বাষ্পাকারে বেড়িয়ে যায় ii. অর্ধভেদ্য পর্দার প্রয়োজন হয় iii. কম ঘনত্বের দ্রবক থেকে দ্রাবক অধিক ঘনত্বের দ্রবণে যায় নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i"}, {"label": "খ", "text": "ii"}, {"label": "গ", "text": "i ও ii"}, {"label": "ঘ", "text": "ii ও iii"}], "answer": 0}, {"number": 41, "context": "", "question": "বালতির পানি নীল হলো কোন প্রক্রিয়ায়?", "options": [{"label": "ক", "text": "ব্যাপন"}, {"label": "খ", "text": "প্রস্বেদন"}, {"label": "গ", "text": "অভিস্রবণ"}, {"label": "ঘ", "text": "ইমবাইবিশন"}], "answer": 0}, {"number": 42, "context": "", "question": "উল্লিখিত প্রক্রিয়াটির সাহায্যে— i. উদ্ভিদ বাষ্পাকারে পানি নির্গত করে ii. উদ্ভিদ পানি শোষণ করে iii. জীবকোষে অক্সিজেন প্রবেশ করে নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i"}, {"label": "খ", "text": "ii"}, {"label": "গ", "text": "i ও ii"}, {"label": "ঘ", "text": "ii ও iii"}], "answer": 0}, {"number": 43, "context": "", "question": "নিচের কোনটি উদ্ভিদের অত্যাবশ্যকীয় কাজ?", "options": [{"label": "ক", "text": "সালোকসংশ্লেষণ"}, {"label": "খ", "text": "প্রতাশন"}, {"label": "গ", "text": "প্রস্বেদন"}, {"label": "ঘ", "text": "নিরুদন"}], "answer": 0}, {"number": 44, "context": "", "question": "ব্যাপন অর্থ কী?", "options": [{"label": "ক", "text": "অপরিবর্তনীয়"}, {"label": "খ", "text": "আবদ্ধ হওয়া"}, {"label": "গ", "text": "ছড়িয়ে যাওয়া"}, {"label": "ঘ", "text": "স্থির থাকা"}], "answer": 2}, {"number": 45, "context": "", "question": "রক্ত থেকে খাদ্য, অক্সিজেন প্রভৃতি লসিকার বাহিত হয় কোন প্রক্রিয়ায়?", "options": [{"label": "ক", "text": "অসমোসিস"}, {"label": "খ", "text": "ইমবাইবিশন"}, {"label": "গ", "text": "পরিচলন"}, {"label": "ঘ", "text": "ব্যাপন"}], "answer": 3}, {"number": 46, "context": "", "question": "ব্যাপন প্রক্রিয়ায় অণুর কী ধরনের পরিবর্তন হয়ে থাকে?", "options": [{"label": "ক", "text": "তাপমাত্রা"}, {"label": "খ", "text": "চাপ"}, {"label": "গ", "text": "ঘনমাত্রা"}, {"label": "ঘ", "text": "আয়তন"}], "answer": 2}, {"number": 47, "context": "", "question": "ব্যাপন প্রক্রিয়ায় পদার্থের অণুগুলো কোথায় ছড়িয়ে পড়ে?", "options": [{"label": "ক", "text": "কম ঘনত্ব থেকে বেশি ঘনত্বে"}, {"label": "খ", "text": "বেশি ঘনত্ব থেকে কম ঘনত্বে"}, {"label": "গ", "text": "বেশি ঘনত্ব থেকে বেশি ঘনত্বে"}, {"label": "ঘ", "text": "যেকোনো ঘনত্বে"}], "answer": 1}, {"number": 48, "context": "", "question": "পদার্থের অণুর বেশি ঘনত্ব থেকে কম ঘনত্বের দিকে গমনকে কী বলে?", "options": [{"label": "ক", "text": "অভিস্রবণ"}, {"label": "খ", "text": "ইমবাইবিশন"}, {"label": "গ", "text": "ব্যাপন"}, {"label": "ঘ", "text": "শ্বসন"}], "answer": 2}, {"number": 49, "context": "", "question": "প্রাণীদের শ্বসনের সময় অক্সিজেন ও কার্বন ডাইঅক্সাইডের আদান-প্রদান ঘটে কোন প্রক্রিয়া দ্বারা?", "options": [{"label": "ক", "text": "অভিস্রবণ"}, {"label": "খ", "text": "ব্যাপন"}, {"label": "গ", "text": "ইমবাইবিশন"}, {"label": "ঘ", "text": "শোষণ"}], "answer": 1}, {"number": 50, "context": "", "question": "ফুলের গন্ধ বাতাসে ছড়িয়ে পড়ার কারণ কী?", "options": [{"label": "ক", "text": "অভিস্রবণ"}, {"label": "খ", "text": "ইমবাইবিশন"}, {"label": "গ", "text": "ব্যাপন"}, {"label": "ঘ", "text": "প্রস্বেদন"}], "answer": 2}, {"number": 51, "context": "", "question": "কোন প্রক্রিয়ায় অর্ধভেদ্য পর্দা ছাড়াই পদার্থের অণুগুলো বেশি ঘনত্ব থেকে কম ঘনত্বে যায়?", "options": [{"label": "ক", "text": "অভিস্রবণ"}, {"label": "খ", "text": "ব্যাপন"}, {"label": "গ", "text": "ইমবাইবিশন"}, {"label": "ঘ", "text": "প্রস্বেদন"}], "answer": 1}, {"number": 52, "context": "", "question": "শ্বসনের জন্য প্রয়োজনীয় অক্সিজেন আসে কোন প্রক্রিয়ার মাধ্যমে?", "options": [{"label": "ক", "text": "প্রস্বেদন"}, {"label": "খ", "text": "ব্যাপন"}, {"label": "গ", "text": "সালোকসংশ্লেষণ"}, {"label": "ঘ", "text": "অভিস্রবণ"}], "answer": 1}, {"number": 53, "context": "", "question": "ব্যাপনের হার নির্ভর করে মাধ্যমের— i. ঘনত্বের উপর ii. উচ্চতার উপর iii. দৈর্ঘ্যের উপর নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i ও ii"}, {"label": "খ", "text": "i ও iii"}, {"label": "গ", "text": "ii ও iii"}, {"label": "ঘ", "text": "i, ii ও iii"}], "answer": 0}, {"number": 54, "context": "", "question": "জীবকোষে শ্বসনের সময়— i. গ্লুকোজের জারণ হয় ii. অক্সিজেন ব্যবহৃত হয় iii. কার্বন ডাইঅক্সাইড ব্যবহৃত হয় নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i ও ii"}, {"label": "খ", "text": "i ও iii"}, {"label": "গ", "text": "ii ও iii"}, {"label": "ঘ", "text": "i, ii ও iii"}], "answer": 0}, {"number": 55, "context": "", "question": "পদার্থের অণুগুলো বেশি ঘনত্ব থেকে কম ঘনত্বে যাওয়া— i. অভিস্রবণ ii. ব্যাপন iii. ইমবাইবিশন নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i"}, {"label": "খ", "text": "ii"}, {"label": "গ", "text": "iii"}, {"label": "ঘ", "text": "ii ও iii"}], "answer": 1}, {"number": 56, "context": "", "question": "উদ্দীপকের বিশেষ প্রক্রিয়াটি কী?", "options": [{"label": "ক", "text": "ব্যাপন"}, {"label": "খ", "text": "প্রস্বেদন"}, {"label": "গ", "text": "শ্বসন"}, {"label": "ঘ", "text": "অভিস্রবণ"}], "answer": 0}, {"number": 57, "context": "", "question": "উল্লিখিত প্রক্রিয়ায়— i. জীবকোষে অক্সিজেন প্রবেশ করে ii. উদ্ভিদ দেহ থেকে পানি বের করে দেয় iii. উদ্ভিদ সালোকসংশ্লেষণের জন্য কার্বন ডাইঅক্সাইড গ্রহণ করে নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i ও ii"}, {"label": "খ", "text": "i ও iii"}, {"label": "গ", "text": "ii ও iii"}, {"label": "ঘ", "text": "i, ii ও iii"}], "answer": 3}, {"number": 58, "context": "", "question": "নিচের কোনটি দ্রবণ?", "options": [{"label": "ক", "text": "লবণ"}, {"label": "খ", "text": "চিনি"}, {"label": "গ", "text": "পানি"}, {"label": "ঘ", "text": "শরবত"}], "answer": 3}, {"number": 59, "context": "", "question": "নিচের কোনটি ভেদ্য পর্দার উদাহরণ?", "options": [{"label": "ক", "text": "কোষপ্রাচীর"}, {"label": "খ", "text": "কোষ পর্দা"}, {"label": "গ", "text": "কিউটিনযুক্ত কোষপ্রাচীর"}, {"label": "ঘ", "text": "ডিমের খোসার ভেতরের পর্দা"}], "answer": 0}, {"number": 60, "context": "", "question": "উদ্ভিদের প্রোটোপ্লাজম ও কোষ প্রাচীর কোন প্রক্রিয়ায় পানি শোষণ করে?", "options": [{"label": "ক", "text": "শোষণ"}, {"label": "খ", "text": "ইমবাইবিশন"}, {"label": "গ", "text": "ব্যাপন"}, {"label": "ঘ", "text": "অভিস্রবণ"}], "answer": 3}, {"number": 61, "context": "", "question": "কোনটি অর্ধভেদ্য পর্দা?", "options": [{"label": "ক", "text": "কোষপর্দা"}, {"label": "খ", "text": "সেলোফেন পেপার"}, {"label": "গ", "text": "পলিথিন"}, {"label": "ঘ", "text": "কোষপ্রাচীর"}], "answer": 0}, {"number": 62, "context": "", "question": "অর্ধভেদ্য পর্দা কোনগুলো?", "options": [{"label": "ক", "text": "মাছের পটকা ও পলিথিন"}, {"label": "খ", "text": "কোষপর্দা ও কোষপ্রাচীর"}, {"label": "গ", "text": "কোষপর্দা ও পলিথিন"}, {"label": "ঘ", "text": "কোষপর্দা ও মাছের পটকা"}], "answer": 3}, {"number": 63, "context": "", "question": "দুটি ভিন্ন ঘনত্বের দ্রবক অর্ধভেদ্য পর্দা দ্বারা পৃথক থাকলে সেখানে কী ঘটে?", "options": [{"label": "ক", "text": "প্রস্বেদন"}, {"label": "খ", "text": "অভিস্রবণ"}, {"label": "গ", "text": "ব্যাপন"}, {"label": "ঘ", "text": "শোষণ"}], "answer": 1}, {"number": 64, "context": "", "question": "উদ্ভিদ কোন প্রক্রিয়ায় মাটি থেকে পানি শোষণ করে?", "options": [{"label": "ক", "text": "প্রস্বেদন"}, {"label": "খ", "text": "অভিস্রবণ"}, {"label": "গ", "text": "ব্যাপন"}, {"label": "ঘ", "text": "শোষণ"}], "answer": 1}, {"number": 65, "context": "", "question": "মূলরোম কখন পানি শোষণ করে?", "options": [{"label": "ক", "text": "মাটিতে লবণের ঘনত্ব বেশি থাকলে"}, {"label": "খ", "text": "কোষে লবণের ঘনত্ব বেশি থাকলে"}, {"label": "গ", "text": "কোষে ভেদ্য পর্দা থাকলে"}, {"label": "ঘ", "text": "কোষে পানির ঘনত্ব বেশি থাকলে"}], "answer": 1}, {"number": 66, "context": "", "question": "অভিস্রবণ শুধুমাত্র কোন পদার্থের ক্ষেত্রে ঘটে?", "options": [{"label": "ক", "text": "গ্যাসীয়"}, {"label": "খ", "text": "নিষ্ক্রিয়"}, {"label": "গ", "text": "তরল"}, {"label": "ঘ", "text": "কঠিন"}], "answer": 2}, {"number": 67, "context": "", "question": "কোনটি অভিস্রবণের সময় দুটি তরলকে পৃথক করে রাখে?", "options": [{"label": "ক", "text": "ভেদ্য পর্দা"}, {"label": "খ", "text": "অর্ধভেদ্য পর্দা"}, {"label": "গ", "text": "অর্ধগোলাকার পর্দা"}, {"label": "ঘ", "text": "অভেদ্য পর্দা"}], "answer": 1}, {"number": 68, "context": "", "question": "অভিস্রবণে কী ধরনের ঝিল্লি ব্যবহৃত হয়?", "options": [{"label": "ক", "text": "ভেদ্য"}, {"label": "খ", "text": "অভেদ্য"}, {"label": "গ", "text": "অর্ধভেদ্য"}, {"label": "ঘ", "text": "বৈষম্য ভেদ্য"}], "answer": 2}, {"number": 69, "context": "", "question": "দ্রাবক হচ্ছে— i. চিনি ii. পানি iii. লবণ নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i"}, {"label": "খ", "text": "i ও ii"}, {"label": "গ", "text": "ii"}, {"label": "ঘ", "text": "ii, ii ও iii"}], "answer": 2}, {"number": 70, "context": "", "question": "অর্ধভেদ্য পর্দা দিয়ে— i. অভিস্রবণ প্রক্রিয়া সম্পন্ন হয় ii. দ্রাবক অণু চলাচল করতে পারে iii. দ্রব অণু চলাচল করতে পারে নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i ও ii"}, {"label": "খ", "text": "ii ও iii"}, {"label": "গ", "text": "i ও iii"}, {"label": "ঘ", "text": "i, ii ও iii"}], "answer": 0}, {"number": 71, "context": "", "question": "টিউবটির কোন দিকের পানির উচ্চতা বৃদ্ধি পাবে?", "options": [{"label": "ক", "text": "'A' দিকে"}, {"label": "খ", "text": "'B' দিকে"}, {"label": "গ", "text": "উভয় দিকে"}, {"label": "ঘ", "text": "মাঝখানে"}], "answer": 1}, {"number": 72, "context": "", "question": "টিউবের উভয় দিকে পানির উচ্চতা সমান থাকবে যখন—", "options": [{"label": "ক", "text": "সমস্ত পানি টিউব 'A' তে যাবে"}, {"label": "খ", "text": "সমস্ত পানি টিউব 'B' তে যাবে"}, {"label": "গ", "text": "চিনির ঘনত্ব উভয় দিকে ৭.৫% হবে"}, {"label": "ঘ", "text": "পানির ঘনত্ব হবে ৯০% 'A' দিকে এবং ৯৫% 'B' দিকে"}], "answer": 2}, {"number": 73, "context": "", "question": "কোন প্রক্রিয়াটির ফলে কোষের রসস্ফীতি ঘটে?", "options": [{"label": "ক", "text": "ব্যাপন"}, {"label": "খ", "text": "অভিস্রবণ"}, {"label": "গ", "text": "ইমবাইবিশন"}, {"label": "ঘ", "text": "শোষণ"}], "answer": 1}, {"number": 74, "context": "", "question": "ফুলের পাপড়ি বন্ধ ও খুলতে সহায়তা করে কোন প্রক্রিয়া?", "options": [{"label": "ক", "text": "অভিস্রবণ"}, {"label": "খ", "text": "ব্যাপন"}, {"label": "গ", "text": "ইমবাইবিশন"}, {"label": "ঘ", "text": "শ্বসন"}], "answer": 0}, {"number": 75, "context": "", "question": "কোনটি দিয়ে খনিজ লবণ কোষের অভ্যন্তরে প্রবেশ করে?", "options": [{"label": "ক", "text": "কোষপ্রাচীর"}, {"label": "খ", "text": "কিউটিনযুক্ত কোষপ্রাচীর"}, {"label": "গ", "text": "প্লাজমা পর্দা"}, {"label": "ঘ", "text": "গলজি বডি"}], "answer": 2}, {"number": 76, "context": "", "question": "উদ্ভিদ কিরূপ মূলরোম দিয়ে পানি শোষণ করে?", "options": [{"label": "ক", "text": "এককোষী"}, {"label": "খ", "text": "দ্বিকোষী"}, {"label": "গ", "text": "ত্রিকোষী"}, {"label": "ঘ", "text": "বহুকোষী"}], "answer": 0}, {"number": 77, "context": "", "question": "প্রাণীর অন্ত্র খাদ্য শোষিত হয় কোন প্রক্রিয়ায়?", "options": [{"label": "ক", "text": "অভিস্রবণ"}, {"label": "খ", "text": "ব্যাপন"}, {"label": "গ", "text": "শোষণ"}, {"label": "ঘ", "text": "পরিবহন"}], "answer": 0}, {"number": 78, "context": "", "question": "অভিস্রবণ কোথায় ঘটে?", "options": [{"label": "ক", "text": "মূলে"}, {"label": "খ", "text": "কাণ্ডে"}, {"label": "গ", "text": "পাতায়"}, {"label": "ঘ", "text": "ফলে"}], "answer": 0}, {"number": 79, "context": "", "question": "অভিস্রবণের ফলে— i. কোষের রসস্ফীতি ঘটে ii. পাতা ঝরে যায় iii. পাতা সতেজ থাকে নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i ও ii"}, {"label": "খ", "text": "i ও iii"}, {"label": "গ", "text": "ii ও iii"}, {"label": "ঘ", "text": "i, ii ও iii"}], "answer": 1}, {"number": 80, "context": "", "question": "অভিস্রবণের গুরুত্ব— i. কাণ্ড ও পাতাকে সতেজ এবং খাড়া রাখতে সাহায্য করে ii. প্রয়োজনীয় লবণ দ্রবীভূত অবস্থায় জীব কোষে প্রবেশ করে iii. ফুলের পাপড়ি বন্ধ বা খুলতে পারে নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i ও ii"}, {"label": "খ", "text": "i ও iii"}, {"label": "গ", "text": "ii ও iii"}, {"label": "ঘ", "text": "i, ii ও iii"}], "answer": 3}, {"number": 81, "context": "", "question": "চিত্রের A প্রক্রিয়াটির নাম কী?", "options": [{"label": "ক", "text": "ব্যাপন"}, {"label": "খ", "text": "অভিস্রবণ"}, {"label": "গ", "text": "ইমবাইবিশন"}, {"label": "ঘ", "text": "প্রস্বেদন"}], "answer": 1}, {"number": 82, "context": "", "question": "A প্রক্রিয়াটির মাধ্যমে— i. উদ্ভিদ দেহ ঠাণ্ডা হয় ii. কোষের রসস্ফীতি ঘটে iii. প্রাণীর অন্ত্র খাদ্য শোষিত হয় নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i ও ii"}, {"label": "খ", "text": "i ও iii"}, {"label": "গ", "text": "ii ও iii"}, {"label": "ঘ", "text": "i, ii ও iii"}], "answer": 2}, {"number": 83, "context": "", "question": "পানি ও পানিতে দ্রবীভূত খনিজ লবণকে একত্রে কী বলে?", "options": [{"label": "ক", "text": "কোষগহ্বর"}, {"label": "খ", "text": "কোষরস"}, {"label": "গ", "text": "কোষদ্রবণ"}, {"label": "ঘ", "text": "কোষঝিল্লী"}], "answer": 1}, {"number": 84, "context": "", "question": "স্টার্চ পানি শোষণ করতে সক্ষম কেন?", "options": [{"label": "ক", "text": "কলয়েডধর্মী ওনসপন্ন বলে"}, {"label": "খ", "text": "পানিগ্রাহী পদার্থ নয় বলে"}, {"label": "গ", "text": "কঠিন পদার্থ বলে"}, {"label": "ঘ", "text": "পানিতে সহজে দ্রবীভূত হয় বলে"}], "answer": 0}, {"number": 85, "context": "", "question": "কলয়েডধর্মী পদার্থ কোনটি?", "options": [{"label": "ক", "text": "সেলুলোজ"}, {"label": "খ", "text": "প্রোটিন"}, {"label": "গ", "text": "লিপিড"}, {"label": "ঘ", "text": "গ্লিসারল"}], "answer": 0}, {"number": 86, "context": "", "question": "অধিকাংশ কলয়েডধর্মী পদার্থ কিরূপ?", "options": [{"label": "ক", "text": "পানিগ্রাহী"}, {"label": "খ", "text": "পানিগ্রাহী"}, {"label": "গ", "text": "গ্যাসীয়"}, {"label": "ঘ", "text": "তরল"}], "answer": 1}, {"number": 87, "context": "", "question": "কলয়েডধর্মী পদার্থ যে প্রক্রিয়ায় নানা ধরনের তরল পদার্থ শোষণ করে তাকে কী বলে?", "options": [{"label": "ক", "text": "শ্বসন"}, {"label": "খ", "text": "প্রস্বেদন"}, {"label": "গ", "text": "ইমবাইবিশন"}, {"label": "ঘ", "text": "ব্যাপন"}], "answer": 2}, {"number": 88, "context": "", "question": "উদ্ভিদ মাটির রস থেকে খনিজ লবণ শোষণ কতভাবে সম্পন্ন করে?", "options": [{"label": "ক", "text": "দুইভাবে"}, {"label": "খ", "text": "তিনভাবে"}, {"label": "গ", "text": "চারভাবে"}, {"label": "ঘ", "text": "পাঁচভাবে"}], "answer": 0}, {"number": 89, "context": "", "question": "প্রস্বেদন প্রক্রিয়ায় নিচের কোনটি যুক্ত হয়?", "options": [{"label": "ক", "text": "অতিরিক্ত জলীয় বাষ্প"}, {"label": "খ", "text": "তাপমাত্রা"}, {"label": "গ", "text": "অতিরিক্ত পানি চাপ"}, {"label": "ঘ", "text": "বাষ্পচাপ"}], "answer": 2}, {"number": 90, "context": "", "question": "স্থলজ উদ্ভিদের পানি শোষণ কাজটি কিসের সাহায্যে সম্পন্ন হয়?", "options": [{"label": "ক", "text": "মূল"}, {"label": "খ", "text": "কাণ্ড"}, {"label": "গ", "text": "মূলরোম"}, {"label": "ঘ", "text": "পাতা"}], "answer": 2}, {"number": 91, "context": "", "question": "উদ্ভিদের কোষপ্রাচীর কী ধরনের?", "options": [{"label": "ক", "text": "প্রোটিনধর্মী"}, {"label": "খ", "text": "চর্বিধর্মী"}, {"label": "গ", "text": "কলয়েডধর্মী"}, {"label": "ঘ", "text": "প-জমাপর্দা"}], "answer": 2}, {"number": 92, "context": "", "question": "কোষপ্রাচীর কোন প্রক্রিয়ায় পানি শোষণ করে?", "options": [{"label": "ক", "text": "ইমবাইবিশন"}, {"label": "খ", "text": "অভিস্রবণ"}, {"label": "গ", "text": "ব্যাপন"}, {"label": "ঘ", "text": "প্রস্বেদন"}], "answer": 0}, {"number": 93, "context": "", "question": "উদ্ভিদ দেহে পানিশাহী অংশ কোনটি?", "options": [{"label": "ক", "text": "কোষ পর্দা"}, {"label": "খ", "text": "কোষবস"}, {"label": "গ", "text": "কোষপ্রাচীর"}, {"label": "ঘ", "text": "মূলরোম"}], "answer": 2}, {"number": 94, "context": "", "question": "উদ্ভিদে পানি পরিবহন সম্পন্ন হয় যে টিস্যুর মাধ্যমে তার নাম কী?", "options": [{"label": "ক", "text": "ফ্লোয়েম"}, {"label": "খ", "text": "জাইলেম"}, {"label": "গ", "text": "স্থায়ী টিস্যু"}, {"label": "ঘ", "text": "পরিবৃত্ত"}], "answer": 1}, {"number": 95, "context": "", "question": "পানির ঊর্ধ্বমুখী পরিবহন হয় কিসের দ্বারা?", "options": [{"label": "ক", "text": "ভাজক টিস্যু"}, {"label": "খ", "text": "ফ্লোয়েম"}, {"label": "গ", "text": "স্থায়ী টিস্যু"}, {"label": "ঘ", "text": "জাইলেম টিস্যু"}], "answer": 3}, {"number": 96, "context": "", "question": "খনিজ লবণের কোনটি উদ্ভিদ শোষণ করবে?", "options": [{"label": "ক", "text": "KCl"}, {"label": "খ", "text": "NaCl"}, {"label": "গ", "text": "K⁺ ও Cl⁻"}, {"label": "ঘ", "text": "Na₂CO₃"}], "answer": 2}, {"number": 97, "context": "", "question": "গাছের কাণ্ডের জাইলেম বাহিকায় পানি কীভাবে পৌঁছায়?", "options": [{"label": "ক", "text": "অভিস্রবণ"}, {"label": "খ", "text": "ব্যাপন"}, {"label": "গ", "text": "কোষান্তর অভিস্রবণ"}, {"label": "ঘ", "text": "ইমবাইবিশন"}], "answer": 2}, {"number": 98, "context": "", "question": "কলয়েড ধর্মী পদার্থ হলো — i. স্টার্চ ii. জিলেটিন iii. সেলুলোজ নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i ও ii"}, {"label": "খ", "text": "i ও iii"}, {"label": "গ", "text": "ii ও iii"}, {"label": "ঘ", "text": "i, ii ও iii"}], "answer": 3}, {"number": 99, "context": "", "question": "উদ্ভিদ মাটি থেকে খনিজ লবণ শোষণ করে— i. নিষ্ক্রিয়ভাবে ii. আয়ন হিসেবে iii. সক্রিয়ভাবে নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i ও ii"}, {"label": "খ", "text": "i ও iii"}, {"label": "গ", "text": "ii ও iii"}, {"label": "ঘ", "text": "i, ii ও iii"}], "answer": 3}, {"number": 100, "context": "", "question": "উপরের অবস্থায় কোষটির কী পরিবর্তন হবে?", "options": [{"label": "ক", "text": "স্ফীত হবে"}, {"label": "খ", "text": "সংকুচিত হবে"}, {"label": "গ", "text": "স্বাভাবিক অবস্থায় থাকবে"}, {"label": "ঘ", "text": "চিনি বাইরে বের হবে"}], "answer": 0}, {"number": 101, "context": "", "question": "পানির ঘনত্ব কোথায় বেশি?", "options": [{"label": "ক", "text": "কোষের ভেতরে"}, {"label": "খ", "text": "কোষের বাইরে"}, {"label": "গ", "text": "কোষের বাইরে ও ভিতরে সমান"}, {"label": "ঘ", "text": "চিনির দ্রবণে"}], "answer": 1}, {"number": 102, "context": "", "question": "উদ্ভিদের দেহ অভ্যন্তর থেকে পাতার মাধ্যমে পানি নির্গত প্রক্রিয়াকে কী বলে?", "options": [{"label": "ক", "text": "ব্যাপন"}, {"label": "খ", "text": "অভিস্রবণ"}, {"label": "গ", "text": "প্রস্বেদন"}, {"label": "ঘ", "text": "ইমবাইবিশন"}], "answer": 2}, {"number": 103, "context": "", "question": "প্রস্বেদন কী ধরনের প্রক্রিয়া?", "options": [{"label": "ক", "text": "ভৌত"}, {"label": "খ", "text": "সরল"}, {"label": "গ", "text": "শারীরবৃত্তীয়"}, {"label": "ঘ", "text": "রাসায়নিক"}], "answer": 2}, {"number": 104, "context": "", "question": "কিউটিন যুক্ত আস্তরণকে কী বলে?", "options": [{"label": "ক", "text": "লেন্টিসেল"}, {"label": "খ", "text": "স্টোমাটা"}, {"label": "গ", "text": "কিউটিকল"}, {"label": "ঘ", "text": "রক্ষীকোষ"}], "answer": 2}, {"number": 105, "context": "", "question": "প্রস্বেদন কত প্রকার?", "options": [{"label": "ক", "text": "১"}, {"label": "খ", "text": "২"}, {"label": "গ", "text": "৩"}, {"label": "ঘ", "text": "৪"}], "answer": 2}, {"number": 106, "context": "", "question": "লেন্টিকুলার প্রস্বেদন কোথায় হয়?", "options": [{"label": "ক", "text": "ত্বকে"}, {"label": "খ", "text": "মূলে"}, {"label": "গ", "text": "পাতায়"}, {"label": "ঘ", "text": "কাণ্ডে"}], "answer": 3}, {"number": 107, "context": "", "question": "প্রস্বেদন প্রক্রিয়ায় কী নির্গত হয়?", "options": [{"label": "ক", "text": "আঠা"}, {"label": "খ", "text": "পানি"}, {"label": "গ", "text": "রস"}, {"label": "ঘ", "text": "রজন"}], "answer": 1}, {"number": 108, "context": "", "question": "প্রস্বেদন প্রধানত কিসের মাধ্যমে হয়?", "options": [{"label": "ক", "text": "পাতা"}, {"label": "খ", "text": "কাণ্ড"}, {"label": "গ", "text": "পত্ররন্ধ্র"}, {"label": "ঘ", "text": "কাণ্ডের বহিস্তর"}], "answer": 2}, {"number": 109, "context": "", "question": "সবচেয়ে বেশি হারে প্রস্বেদন হয় কোন অঙ্গ দিয়ে?", "options": [{"label": "ক", "text": "লেন্টিসেল"}, {"label": "খ", "text": "পত্ররন্ধ্র"}, {"label": "গ", "text": "কিউটিকল"}, {"label": "ঘ", "text": "ত্বক"}], "answer": 1}, {"number": 110, "context": "", "question": "নিচের কোন প্রক্রিয়াটি কেবল দিনের বেলাতেই উদ্ভিদে ঘটে?", "options": [{"label": "ক", "text": "অভিস্রবণ"}, {"label": "খ", "text": "প্রস্বেদন"}, {"label": "গ", "text": "ব্যাপন"}, {"label": "ঘ", "text": "শোষণ"}], "answer": 1}, {"number": 111, "context": "", "question": "উদ্ভিদ অঙ্গের মাধ্যমে প্রস্বেদন সম্পন্ন করে— i. পত্ররন্ধ্র ii. কিউটিকল iii. লেন্টিসেল নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i ও ii"}, {"label": "খ", "text": "i ও iii"}, {"label": "গ", "text": "ii ও iii"}, {"label": "ঘ", "text": "i, ii ও iii"}], "answer": 3}, {"number": 112, "context": "", "question": "উদ্ভিদের পাতার মাধ্যমে বাষ্পাকারে পানি নির্গমন প্রক্রিয়া— i. প্রস্বেদন ii. বাষ্পমোচন iii. ব্যাপন নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i"}, {"label": "খ", "text": "ii"}, {"label": "গ", "text": "iii"}, {"label": "ঘ", "text": "i ও ii"}], "answer": 3}, {"number": 113, "context": "", "question": "উদ্ভিদের পাতায় পত্ররন্ধ্রের মাধ্যমে ঘটে— i. বাষ্পীভবন ii. প্রস্বেদন iii. ব্যাপন নিচের কোনটি সঠিক?", "options": [{"label": "ক", "text": "i ও ii"}, {"label": "খ", "text": "i ও iii"}, {"label": "গ", "text": "ii ও iii"}, {"label": "ঘ", "text": "i, ii ও iii"}], "answer": 0}];
+const bnDigits = "০১২৩৪৫৬৭৮৯";
+const bn = n => String(n).replace(/\d/g, d => bnDigits[Number(d)]);
+let current = 0, answers = Array(questions.length).fill(null), remaining = 45*60, clock = null, finished = false;
+
+function startExam(){
+  remaining = Number(document.getElementById("duration").value)*60;
+  document.getElementById("setup").classList.add("hidden");
+  document.getElementById("exam").classList.remove("hidden");
+  buildGrid(); renderQuestion(); updateStats(); updateTimer();
+  clock = setInterval(()=>{
+    remaining--;
+    updateTimer();
+    if(remaining<=0){clearInterval(clock); submitExam(true);}
+  },1000);
 }
-document.getElementById('startBtn').onclick=()=>{if(started)return;started=true;document.getElementById('startBtn').disabled=true;startPhase('written')};
-document.getElementById('toMcqBtn').onclick=()=>{if(phase==='written'){if(confirm('গাণিতিক প্রশ্নের অংশ শেষ করে MCQ শুরু করবে?'))startPhase('mcq')}};
-document.getElementById('toMcqBtn').disabled=true;
-document.getElementById('showAnswerBtn').onclick=()=>{document.getElementById('answerSheet').classList.remove('hidden');document.getElementById('answerName').textContent=document.getElementById('studentName').value||'________________________';document.getElementById('answerSheet').scrollIntoView({behavior:'smooth'})};
-document.getElementById('answerSheetBtn').onclick=()=>{document.getElementById('answerSheet').classList.remove('hidden');document.getElementById('answerName').textContent=document.getElementById('studentName').value||'________________________';document.getElementById('answerSheet').scrollIntoView({behavior:'smooth'})};
-function finishExam(){if(interval)clearInterval(interval);phase='finished';bar.classList.add('hidden');document.getElementById('writtenSection').classList.add('hidden');document.getElementById('mcqSection').classList.add('hidden');document.getElementById('answerSheet').classList.remove('hidden');document.getElementById('answerName').textContent=document.getElementById('studentName').value||'________________________';document.getElementById('answerSheet').scrollIntoView({behavior:'smooth'})}
-document.getElementById('finishBtn').onclick=()=>{if(confirm('পরীক্ষা শেষ করে উত্তরপত্রে যাবে?'))finishExam()};
-document.getElementById('checkBtn').onclick=()=>{
- let score=0,answered=0;
- questions.forEach((q,i)=>{let selected=document.querySelector(`input[name="q${i}"]:checked`);let sheet=document.getElementById(`ans${i}`).value;let v=selected?Number(selected.value):(sheet===''?null:Number(sheet));if(v!==null){answered++;if(v===q[2])score++}});
- const r=document.getElementById('result');r.classList.remove('hidden');r.innerHTML=`<strong>ফলাফল: ${score} / ২০</strong><br>উত্তর দেওয়া হয়েছে: ${answered}টি<br>সঠিক: ${score}টি<br>ভুল বা অনুত্তরিত: ${20-score}টি`;
-};
+function buildGrid(){
+  const grid=document.getElementById("numberGrid");
+  grid.innerHTML="";
+  questions.forEach((q,i)=>{
+    const b=document.createElement("button");
+    b.className="qnum"; b.textContent=bn(q.number); b.id="num"+i;
+    b.onclick=()=>{current=i;renderQuestion();};
+    grid.appendChild(b);
+  });
+}
+function renderQuestion(){
+  const q=questions[current];
+  document.getElementById("qCount").textContent=`প্রশ্ন ${bn(q.number)} / ${bn(questions.length)}`;
+  document.getElementById("questionText").textContent=q.question;
+  const ctx=document.getElementById("context");
+  if(q.context){ctx.textContent=q.context;ctx.classList.remove("hidden");}
+  else{ctx.textContent="";ctx.classList.add("hidden");}
+  const box=document.getElementById("options");box.innerHTML="";
+  q.options.forEach((o,i)=>{
+    const b=document.createElement("button");
+    b.className="option"+(answers[current]===i?" selected":"");
+    const label=document.createElement("span");label.className="opt-label";label.textContent=o.label;
+    const text=document.createElement("span");text.className="opt-text";text.textContent=o.text;
+    b.append(label,text);b.onclick=()=>selectAnswer(i);box.appendChild(b);
+  });
+  document.getElementById("prevBtn").disabled=current===0;
+  document.getElementById("nextBtn").textContent=current===questions.length-1?"শেষ প্রশ্ন":"পরবর্তী →";
+  document.querySelectorAll(".qnum").forEach((b,i)=>{
+    b.classList.toggle("current",i===current);
+    b.classList.toggle("answered",answers[i]!==null);
+  });
+  document.getElementById("num"+current).scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function selectAnswer(i){answers[current]=i;renderQuestion();updateStats();}
+function move(dir){
+  const target=current+dir;
+  if(target>=0&&target<questions.length){current=target;renderQuestion();}
+  else if(dir===1){document.getElementById("numberGrid").scrollIntoView({behavior:"smooth",block:"center"});}
+}
+function updateStats(){
+  const count=answers.filter(a=>a!==null).length;
+  document.getElementById("answeredCount").textContent=bn(count)+" / "+bn(questions.length);
+  document.getElementById("progressFill").style.width=(count/questions.length*100)+"%";
+  document.querySelectorAll(".qnum").forEach((b,i)=>b.classList.toggle("answered",answers[i]!==null));
+}
+function updateTimer(){
+  const min=Math.floor(remaining/60),sec=remaining%60;
+  const el=document.getElementById("timer");
+  el.textContent=bn(String(min).padStart(2,"0")+":"+String(sec).padStart(2,"0"));
+  el.classList.toggle("warning",remaining<=300);
+}
+function confirmSubmit(){
+  const blank=answers.filter(a=>a===null).length;
+  const msg=blank?`এখনও ${bn(blank)}টি প্রশ্নের উত্তর দেওয়া হয়নি। তবুও জমা দেবেন?`:"আপনি সব প্রশ্নের উত্তর দিয়েছেন। পরীক্ষা জমা দেবেন?";
+  if(confirm(msg))submitExam(false);
+}
+function submitExam(auto=false){
+  if(finished)return;finished=true;
+  if(clock)clearInterval(clock);
+  document.getElementById("exam").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+  let correct=0,wrong=0,blank=0;
+  questions.forEach((q,i)=>{
+    if(answers[i]===null)blank++;
+    else if(answers[i]===q.answer)correct++;
+    else wrong++;
+  });
+  document.getElementById("score").textContent=bn(correct);
+  document.getElementById("correctCount").textContent=bn(correct);
+  document.getElementById("wrongCount").textContent=bn(wrong);
+  document.getElementById("blankCount").textContent=bn(blank);
+  document.getElementById("resultMessage").textContent=auto?"সময় শেষ হওয়ায় পরীক্ষা স্বয়ংক্রিয়ভাবে জমা হয়েছে।":`আপনার পরীক্ষা সফলভাবে জমা হয়েছে। মোট নম্বর ${bn(questions.length)}।`;
+  buildReview();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function buildReview(){
+  const review=document.getElementById("review");review.innerHTML="";
+  questions.forEach((q,i)=>{
+    const item=document.createElement("div");item.className="review-item";
+    const title=document.createElement("h3");title.textContent=`${bn(q.number)}. ${q.question}`;
+    const your=document.createElement("p");
+    if(answers[i]===null){your.textContent="আপনার উত্তর: দেওয়া হয়নি";your.className="wrong-text";}
+    else{your.textContent="আপনার উত্তর: "+q.options[answers[i]].label+") "+q.options[answers[i]].text;your.className=answers[i]===q.answer?"correct-text":"wrong-text";}
+    const right=document.createElement("p");right.className="correct-text";
+    right.textContent="সঠিক উত্তর: "+q.options[q.answer].label+") "+q.options[q.answer].text;
+    item.append(title,your,right);review.appendChild(item);
+  });
+}
+function toggleReview(){document.getElementById("review").classList.toggle("hidden");}
 </script>
 </body>
 </html>
