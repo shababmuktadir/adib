@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>সপ্তম শ্রেণি | গণিত মডেল টেস্ট</title>
+<style>
+:root{--green:#344b36;--green2:#526b50;--paper:#fff;--bg:#eef1eb;--ink:#202820;--muted:#687268;--line:#dce2d9;--soft:#f5f7f3;--red:#a33d35}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif;line-height:1.75}
+header{background:var(--green);color:white;padding:28px 16px;text-align:center}
+header h1{margin:0 0 5px;font-size:clamp(23px,4vw,34px)}
+header p{margin:0;color:#e4eadf}
+.wrap{max-width:940px;margin:22px auto;padding:0 14px}
+.panel,.question-card,.answer-paper{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 3px 14px #2535220a}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.info{background:var(--soft);border:1px solid var(--line);padding:10px;border-radius:8px;text-align:center}
+.info strong{display:block;font-size:20px;color:var(--green)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{border:0;border-radius:8px;padding:11px 17px;font:inherit;font-weight:700;cursor:pointer;background:var(--green);color:white}
+button.secondary{background:#e8ede5;color:var(--green)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.timerbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;background:#fffffff2;backdrop-filter:blur(8px);padding:12px 15px;border:1px solid var(--line);border-radius:10px;z-index:5;margin-bottom:16px}
+.timer{font-size:22px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+.timer.warning{color:var(--red)}
+.section-title{margin:22px 0 12px;color:var(--green);border-bottom:2px solid var(--line);padding-bottom:8px}
+.qno{font-weight:800;color:var(--green)}
+.question-card h3{font-size:17px;margin:0 0 8px}
+.subq{margin:8px 0 0 22px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.option{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.option:has(input:checked){background:#edf3e9;border-color:var(--green2)}
+.option input{margin-top:7px;accent-color:var(--green)}
+input[type=text]{border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit;width:100%}
+.hidden{display:none!important}
+.notice{padding:12px;background:#f4f6f0;border-left:4px solid var(--green2);border-radius:5px}
+.answer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.answer-cell{border:1px solid var(--line);padding:8px;border-radius:7px;text-align:center}
+.answer-cell select{width:100%;padding:6px;border:1px solid var(--line);border-radius:5px;font:inherit}
+footer{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:600px){.info-grid{grid-template-columns:1fr}.options{grid-template-columns:1fr}.panel,.question-card{padding:15px}.answer-grid{grid-template-columns:repeat(2,1fr)}}
+@media print{
+ body{background:white}.no-print,header .subtitle{display:none!important}.wrap{max-width:none;margin:0;padding:0}
+ .panel,.question-card,.answer-paper{box-shadow:none;border:0;border-radius:0;break-inside:avoid;padding:8px 0}
+ .timerbar{display:none}.answer-paper{display:block!important}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>সপ্তম শ্রেণি | গণিত মডেল টেস্ট</h1>
+ <p>বিষয়: পরিমাপ | পূর্ণমান: ৭০ | সময়: ৩০ মিনিট</p>
+</header>
+<main class="wrap">
+ <section class="panel">
+  <h2 style="margin-top:0">পরীক্ষার্থীর তথ্য</h2>
+  <label>শিক্ষার্থীর নাম <input id="studentName" type="text" placeholder="তোমার নাম লিখো"></label>
+  <div class="info-grid">
+   <div class="info">গাণিতিক প্রশ্ন<strong>৫০ নম্বর</strong><span>২০ মিনিট</span></div>
+   <div class="info">বহুনির্বাচনি<strong>২০ নম্বর</strong><span>১০ মিনিট</span></div>
+   <div class="info">সর্বমোট<strong>৭০ নম্বর</strong><span>৩০ মিনিট</span></div>
+  </div>
+  <p class="notice">পরীক্ষা শুরু করলে প্রথমে গাণিতিক প্রশ্নের জন্য ২০ মিনিট পাবে। সময় শেষ হলে MCQ অংশ চালু হবে এবং সেখানে ১০ মিনিট সময় থাকবে। MCQ উত্তর আলাদা উত্তরপত্রে নির্বাচন করতে হবে।</p>
+  <div class="controls no-print">
+   <button id="startBtn">পরীক্ষা শুরু</button>
+   <button class="secondary" id="showAnswerBtn">আলাদা উত্তরপত্র দেখাও</button>
+   <button class="secondary" onclick="window.print()">প্রশ্নপত্র প্রিন্ট</button>
+  </div>
+ </section>
+
+ <div id="timerBar" class="timerbar hidden">
+  <div><strong id="phaseLabel">গাণিতিক প্রশ্ন</strong><div id="phaseHint">সময় চলছে</div></div>
+  <div class="timer" id="timer">২০:০০</div>
+ </div>
+
+ <section id="writtenSection">
+  <h2 class="section-title">ক-বিভাগ: গাণিতিক প্রশ্ন (৫ × ১০ = ৫০)</h2>
+  <div class="question-card">
+   <h3><span class="qno">১।</span> একটি আয়তাকার বাগানের দৈর্ঘ্য ৬৫ মিটার এবং প্রস্থ ৪৫ মিটার। বাগানটির বাইরে চারদিকে ৩.৫ মিটার প্রশস্ত রাস্তা আছে।</h3>
+   <ol class="subq" type="ক"><li>বাগানটির ক্ষেত্রফল নির্ণয় করো।</li><li>রাস্তা-সহ পুরো অংশের দৈর্ঘ্য ও প্রস্থ নির্ণয় করো।</li><li>রাস্তাটির ক্ষেত্রফল নির্ণয় করো।</li></ol>
+  </div>
+  <div class="question-card">
+   <h3><span class="qno">২।</span> একটি পানির ট্যাংকের দৈর্ঘ্য ৪ মিটার, প্রস্থ ২.৫ মিটার এবং উচ্চতা ১.৮ মিটার।</h3>
+   <ol class="subq" type="ক"><li>ট্যাংকটির আয়তন নির্ণয় করো।</li><li>ট্যাংকটিতে সর্বোচ্চ কত লিটার পানি ধরবে?</li><li>ট্যাংকটি ৭৫% পানি দিয়ে পূর্ণ থাকলে পানির পরিমাণ কত লিটার এবং পানির ভর কত কিলোগ্রাম? (১ লিটার পানির ভর ১ কেজি)</li></ol>
+  </div>
+  <div class="question-card">
+   <h3><span class="qno">৩।</span> একটি সোনার দণ্ডের দৈর্ঘ্য ৮ সে.মি., প্রস্থ ৫ সে.মি. এবং উচ্চতা ২.৫ সে.মি.। পানির তুলনায় সোনার আপেক্ষিক ঘনত্ব ১৯.৩।</h3>
+   <ol class="subq" type="ক"><li>দণ্ডটির আয়তন নির্ণয় করো।</li><li>দণ্ডটির ভর গ্রামে নির্ণয় করো।</li><li>দণ্ডটির ভর কিলোগ্রামে প্রকাশ করো।</li></ol>
+  </div>
+  <div class="question-card">
+   <h3><span class="qno">৪।</span> একটি আয়তাকার মাঠের দৈর্ঘ্য প্রস্থের ১.৫ গুণ। মাঠটিতে ঘাস লাগাতে প্রতি বর্গমিটারে ২.৫০ টাকা খরচ হয়। ঘাস লাগাতে মোট ১৩,৫০০ টাকা খরচ হয়েছে।</h3>
+   <ol class="subq" type="ক"><li>মাঠটির ক্ষেত্রফল নির্ণয় করো।</li><li>মাঠটির দৈর্ঘ্য ও প্রস্থ নির্ণয় করো।</li><li>প্রতি মিটারে ৩.৫০ টাকা খরচে মাঠটির চারদিকে বেড়া দিতে মোট কত টাকা লাগবে?</li></ol>
+  </div>
+  <div class="question-card">
+   <h3><span class="qno">৫।</span> একটি পুকুরের দৈর্ঘ্য ৩৫ মিটার, প্রস্থ ২৪ মিটার এবং গড় গভীরতা ২.৫ মিটার। একটি পাম্প প্রতি সেকেন্ডে ০.১৪ ঘনমিটার পানি নিষ্কাশন করতে পারে।</h3>
+   <ol class="subq" type="ক"><li>পুকুরটির পানির আয়তন নির্ণয় করো।</li><li>পুকুরটিতে কত লিটার পানি আছে?</li><li>পাম্প দিয়ে সম্পূর্ণ পানি নিষ্কাশন করতে কত ঘণ্টা কত মিনিট সময় লাগবে?</li></ol>
+  </div>
+  <div class="controls no-print"><button id="toMcqBtn" disabled>MCQ অংশে যাও</button></div>
+ </section>
+
+ <section id="mcqSection" class="hidden">
+  <h2 class="section-title">খ-বিভাগ: বহুনির্বাচনি প্রশ্ন (২০ × ১ = ২০)</h2>
+  <div id="mcqList"></div>
+  <div class="controls no-print"><button id="finishBtn">পরীক্ষা শেষ করো</button><button class="secondary" id="answerSheetBtn">উত্তরপত্রে যাও</button></div>
+ </section>
+
+ <section id="answerSheet" class="answer-paper hidden">
+  <h2 class="section-title">আলাদা MCQ উত্তরপত্র</h2>
+  <p>শিক্ষার্থীর নাম: <strong id="answerName">________________________</strong></p>
+  <p>প্রতিটি প্রশ্নের সঠিক উত্তর নির্বাচন করো। এই উত্তরপত্রটি প্রিন্ট করেও ব্যবহার করা যাবে।</p>
+  <div class="answer-grid" id="answerGrid"></div>
+  <div class="controls no-print" style="margin-top:16px">
+   <button id="checkBtn">উত্তর জমা ও ফলাফল</button>
+   <button class="secondary" onclick="window.print()">উত্তরপত্র প্রিন্ট</button>
+  </div>
+  <div id="result" class="notice hidden" style="margin-top:16px"></div>
+ </section>
+</main>
+<footer>একক রূপান্তর ও পরিমাপ | সপ্তম শ্রেণি</footer>
+<script>
+const questions=[
+["১ ঘনমিটার সমান কত লিটার?",["১০০","১০০০","১০,০০০","১,০০,০০০"],1],
+["১ লিটার সমান কত ঘনসেন্টিমিটার?",["১০০","৫০০","১০০০","১০,০০০"],2],
+["১ কিলোমিটার সমান কত মিটার?",["১০০","৫০০","১০০০","১০,০০০"],2],
+["১২ মিটার বাহুবিশিষ্ট বর্গক্ষেত্রের ক্ষেত্রফল কত?",["২৪","৪৮","১২৪","১৪৪"],3],
+["দৈর্ঘ্য ২০ মিটার ও প্রস্থ ১০ মিটার হলে আয়তক্ষেত্রের পরিসীমা কত?",["৩০ মিটার","৪০ মিটার","৬০ মিটার","২০০ মিটার"],2],
+["ত্রিভুজের ক্ষেত্রফলের সূত্র কোনটি?",["ভূমি × উচ্চতা","২ × ভূমি × উচ্চতা","১/২ × ভূমি × উচ্চতা","ভূমি + উচ্চতা"],2],
+["একটি ত্রিভুজের ক্ষেত্রফল ১৫০ বর্গমিটার এবং ভূমি ১৫ মিটার হলে উচ্চতা কত?",["১০ মিটার","১৫ মিটার","২০ মিটার","২৫ মিটার"],2],
+["৩২ মিটার ৫০ সেন্টিমিটার সমান কত মিটার?",["৩২.০৫","৩২.৫","৩২.৫০","৩৫.২"],1],
+["আয়তাকার ঘনবস্তুর আয়তনের সূত্র কোনটি?",["দৈর্ঘ্য + প্রস্থ + উচ্চতা","২ × (দৈর্ঘ্য + প্রস্থ)","দৈর্ঘ্য × প্রস্থ × উচ্চতা","দৈর্ঘ্য × প্রস্থ"],2],
+["২৫০০ লিটার সমান কত ঘনমিটার?",["০.২৫","২.৫","২৫","২৫০"],1],
+["২৫ মিটার × ২০ মিটার বাগানের বাইরে চারদিকে ২ মিটার রাস্তা থাকলে বাইরের দৈর্ঘ্য কত?",["২৫ মিটার","২৭ মিটার","২৯ মিটার","৩১ মিটার"],2],
+["১ ঘণ্টা সমান কত সেকেন্ড?",["৬০","৬০০","১৮০০","৩৬০০"],3],
+["১০ সে.মি. × ৫ সে.মি. × ৪ সে.মি. মাপের বাক্সের আয়তন কত?",["২০ ঘনসে.মি.","১০০ ঘনসে.মি.","২০০ ঘনসে.মি.","৪০০ ঘনসে.মি."],2],
+["১ কিলোগ্রাম সমান কত গ্রাম?",["১০","১০০","১০০০","১০,০০০"],2],
+["১২,০০০ লিটার সমান কত ঘনমিটার?",["১.২","১২","১২০","১২০০"],1],
+["৩০ মিটার × ২০ মিটার মাঠের বাইরে চারদিকে ২ মিটার রাস্তা থাকলে রাস্তা-সহ মোট ক্ষেত্রফল কত?",["৬০০","৬৮০","৭৪৪","৮১৬"],3],
+["০.২৫ ঘনমিটার সমান কত লিটার?",["২৫","২৫০","৫০০","২৫০০"],1],
+["একটি পাম্প প্রতি সেকেন্ডে ০.৫ ঘনমিটার পানি সরায়। ১০ ঘনমিটার পানি সরাতে কত সেকেন্ড লাগবে?",["৫","১০","২০","৫০"],2],
+["৭.৫ সেন্টিমিটার সমান কত মিলিমিটার?",["৭.৫","৭৫","৭৫০","০.৭৫"],1],
+["১২ মিটার × ৮ মিটার মেঝেতে ৪ বর্গমিটার আয়তনের কতটি মাদুর লাগবে?",["১২","২০","২৪","৩০"],2]
+];
+const mcqList=document.getElementById('mcqList'), answerGrid=document.getElementById('answerGrid');
+questions.forEach((q,i)=>{
+ const card=document.createElement('article');card.className='question-card';
+ card.innerHTML=`<h3><span class="qno">${i+1}।</span> ${q[0]}</h3><div class="options">${q[1].map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"> <span>${'কখগঘ'[j]}. ${o}</span></label>`).join('')}</div>`;
+ mcqList.appendChild(card);
+ const cell=document.createElement('div');cell.className='answer-cell';
+ cell.innerHTML=`<strong>${i+1} নং</strong><select id="ans${i}"><option value="">উত্তর</option>${['ক','খ','গ','ঘ'].map((v,j)=>`<option value="${j}">${v}</option>`).join('')}</select>`;
+ answerGrid.appendChild(cell);
+});
+let phase='idle',remaining=1200,interval=null,started=false;
+const timer=document.getElementById('timer'),bar=document.getElementById('timerBar');
+function displayTime(){let m=Math.floor(remaining/60),s=remaining%60;timer.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');timer.classList.toggle('warning',remaining<=60)}
+function startPhase(p){
+ phase=p;remaining=p==='written'?1200:600;document.getElementById('toMcqBtn').disabled=(p!=='written');
+ document.getElementById('phaseLabel').textContent=p==='written'?'গাণিতিক প্রশ্ন':'MCQ পরীক্ষা';
+ document.getElementById('phaseHint').textContent=p==='written'?'২০ মিনিট':'১০ মিনিট';
+ displayTime();bar.classList.remove('hidden');
+ document.getElementById('writtenSection').classList.toggle('hidden',p!=='written');
+ document.getElementById('mcqSection').classList.toggle('hidden',p!=='mcq');
+ if(interval)clearInterval(interval);
+ interval=setInterval(()=>{remaining--;displayTime();if(remaining<=0){clearInterval(interval);if(phase==='written'){alert('গাণিতিক প্রশ্নের সময় শেষ। এখন MCQ-এর ১০ মিনিট শুরু হচ্ছে।');startPhase('mcq')}else{alert('MCQ সময় শেষ। পরীক্ষা জমা দেওয়ার জন্য উত্তরপত্রে যাও।');finishExam()}}},1000);
+}
+document.getElementById('startBtn').onclick=()=>{if(started)return;started=true;document.getElementById('startBtn').disabled=true;startPhase('written')};
+document.getElementById('toMcqBtn').onclick=()=>{if(phase==='written'){if(confirm('গাণিতিক প্রশ্নের অংশ শেষ করে MCQ শুরু করবে?'))startPhase('mcq')}};
+document.getElementById('toMcqBtn').disabled=true;
+document.getElementById('showAnswerBtn').onclick=()=>{document.getElementById('answerSheet').classList.remove('hidden');document.getElementById('answerName').textContent=document.getElementById('studentName').value||'________________________';document.getElementById('answerSheet').scrollIntoView({behavior:'smooth'})};
+document.getElementById('answerSheetBtn').onclick=()=>{document.getElementById('answerSheet').classList.remove('hidden');document.getElementById('answerName').textContent=document.getElementById('studentName').value||'________________________';document.getElementById('answerSheet').scrollIntoView({behavior:'smooth'})};
+function finishExam(){if(interval)clearInterval(interval);phase='finished';bar.classList.add('hidden');document.getElementById('writtenSection').classList.add('hidden');document.getElementById('mcqSection').classList.add('hidden');document.getElementById('answerSheet').classList.remove('hidden');document.getElementById('answerName').textContent=document.getElementById('studentName').value||'________________________';document.getElementById('answerSheet').scrollIntoView({behavior:'smooth'})}
+document.getElementById('finishBtn').onclick=()=>{if(confirm('পরীক্ষা শেষ করে উত্তরপত্রে যাবে?'))finishExam()};
+document.getElementById('checkBtn').onclick=()=>{
+ let score=0,answered=0;
+ questions.forEach((q,i)=>{let selected=document.querySelector(`input[name="q${i}"]:checked`);let sheet=document.getElementById(`ans${i}`).value;let v=selected?Number(selected.value):(sheet===''?null:Number(sheet));if(v!==null){answered++;if(v===q[2])score++}});
+ const r=document.getElementById('result');r.classList.remove('hidden');r.innerHTML=`<strong>ফলাফল: ${score} / ২০</strong><br>উত্তর দেওয়া হয়েছে: ${answered}টি<br>সঠিক: ${score}টি<br>ভুল বা অনুত্তরিত: ${20-score}টি`;
+};
+</script>
+</body>
+</html>
